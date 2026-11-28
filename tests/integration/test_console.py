@@ -18,8 +18,8 @@ def test_native_catalog_discovers_application_inspire_command() -> None:
 
 
 @pytest.mark.integration
-def test_custom_factory_has_an_independent_command_catalog() -> None:
-    """Show the current public factory and built-in catalog composition gap."""
+def test_factory_console_preserves_native_and_application_commands() -> None:
+    """Run native and app commands through canonical application composition."""
     native_console = framework_console.discover_commands()
     native_help = ConsoleTester(native_console).invoke(["--help"])
     application_console = Console(application_factory=create_application)
@@ -29,4 +29,8 @@ def test_custom_factory_has_an_independent_command_catalog() -> None:
     assert "route:list" in native_help.stdout
     assert "inspire" in native_help.stdout
     assert application_help.exit_code == 0
-    assert "route:list" not in application_help.stdout
+    assert "route:list" in application_help.stdout
+    assert "inspire" in application_help.stdout
+    result = ConsoleTester(application_console).invoke(["inspire"])
+    assert result.exit_code == 0
+    assert "Engineer beyond limits." in result.stdout
