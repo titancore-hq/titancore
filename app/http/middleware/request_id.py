@@ -38,7 +38,8 @@ class RequestIdMiddleware:
             return response.with_header("X-Request-ID", request.request_id)
 
         if isinstance(response, StarletteResponse):
-            # FastAPI endpoints may return a Starlette response directly.
+            # Route middleware receives raw Starlette responses until the
+            # framework adapts them at the Router boundary.
             response.headers["X-Request-ID"] = request.request_id
             return cast("HttpResponse", response)
 

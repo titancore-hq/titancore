@@ -21,6 +21,7 @@ def test_http_routes_use_native_test_context(
     welcome = client.get("/")
     assert welcome.status_code == 200
     assert welcome.headers["content-type"].startswith("text/html")
+    assert welcome.headers["x-request-id"]
     assert "Engineer beyond limits." in welcome.text
 
     asset = client.get("/assets/titanspan-mark.png")
