@@ -21,6 +21,9 @@ build/
 *.db
 *.sqlite
 *.sqlite3
+# Native MigrationManager creates these Alembic support files at runtime.
+/database/migrations/env.py
+/database/migrations/script.py.mako
 /bootstrap/cache/*
 !/bootstrap/cache/.gitignore
 /storage/app/private/*
