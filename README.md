@@ -86,7 +86,9 @@ The application listens on <http://127.0.0.1:8000>. Its public endpoints are:
 - `GET /api/v1/greetings/{name}` returns a JSON greeting.
 
 `public/assets/` is mounted at `/assets`. Private application storage is not
-served. To run with production dependencies from the checkout:
+served. The canonical app builder configures `RequestIdMiddleware` for both
+the native `web` and `api` route groups. To run with production dependencies
+from the checkout:
 
 ```sh
 uv sync --locked --no-dev
@@ -189,9 +191,10 @@ revision, exercises the native model, factory, and seeder against a temporary
 database, then rolls back through Titanspan's Database testing context. HTTP
 tests exercise the canonical ASGI bootstrap, native middleware, public
 assets, and shutdown. At the pinned framework revision
-`e023826e4eddf5e4e744b78a5f8e6541dabe74bb`, native test helpers still do not
-accept the complete application factory; that remaining contract is tracked in
-[issue #1](https://github.com/titanspan/titanspan/issues/1).
+`9d363041c58e85e422600ccff10d5a0b37e8e291`, both native application test
+helpers receive the same canonical composition hook as the ASGI server. The
+synchronous and asynchronous tests exercise their real client, middleware,
+public asset mount, and shutdown lifecycle.
 
 ## Documentation and contribution
 

@@ -3,6 +3,9 @@
 The middleware runs inside Titanspan's application and request contexts.
 """
 
+from typing import cast
+
+from starlette.responses import Response as StarletteResponse
 from titanspan.contracts.http import (
     HttpRequest,
     HttpResponse,
@@ -30,5 +33,14 @@ class RequestIdMiddleware:
         Returns:
             The downstream response with a request identifier header.
         """
-        response = await next_handler(request)
-        return response.with_header("X-Request-ID", request.request_id)
+        response = cast("object", await next_handler(request))
+        if isinstance(response, HttpResponse):
+            return response.with_header("X-Request-ID", request.request_id)
+
+        if isinstance(response, StarletteResponse):
+            # FastAPI endpoints may return a Starlette response directly.
+            response.headers["X-Request-ID"] = request.request_id
+            return cast("HttpResponse", response)
+
+        message = "The route returned an unsupported HTTP response type."
+        raise TypeError(message)

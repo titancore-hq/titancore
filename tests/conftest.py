@@ -4,6 +4,7 @@ from collections.abc import Iterator
 from pathlib import Path
 
 import pytest
+from bootstrap.app import configure_application
 from titanspan.testing import ApplicationTest, AsyncApplicationTest
 
 _APPLICATION_ROOT = Path(__file__).resolve().parents[1]
@@ -18,6 +19,7 @@ def application_test() -> Iterator[ApplicationTest]:
     """
     test_application = ApplicationTest(
         base_path=_APPLICATION_ROOT,
+        application_factory=configure_application,
     )
     with test_application:
         yield test_application
@@ -32,4 +34,5 @@ def async_application_test() -> AsyncApplicationTest:
     """
     return AsyncApplicationTest(
         base_path=_APPLICATION_ROOT,
+        application_factory=configure_application,
     )

@@ -70,15 +70,16 @@ Database configuration. The default SQLite file is
 `Seeder` APIs; never add an app-owned ORM, engine, migration runner, or seeder
 runtime. The sample User table and DatabaseSeeder are application-owned.
 
-`RequestIdMiddleware` uses Titanspan's native `HttpMiddleware` contract and is
-registered by the canonical application builder. `app.console` uses the
-native `Console` with `bootstrap.app.create_application` and retains the
-framework command catalog. Native `ApplicationTest` helpers still construct
-their own Application from supported configuration and provider inputs; they
-do not accept the complete app factory at pinned framework revision
-`e023826e4eddf5e4e744b78a5f8e6541dabe74bb`. Keep focused tests for the native
-helpers and the production bootstrap, and track this missing framework
-contract in issue #1 rather than adding a replacement test runtime.
+`RequestIdMiddleware` uses Titanspan's native `HttpMiddleware` contract. The
+canonical `configure_application` hook registers it as a middleware alias in
+the native Router and appends it to the isolated `web` and `api` groups.
+`app.console` uses the native `Console` with
+`bootstrap.app.create_application` and retains the framework command catalog.
+The pinned framework revision
+`9d363041c58e85e422600ccff10d5a0b37e8e291` lets both `ApplicationTest` and
+`AsyncApplicationTest` receive this canonical composition hook. Shared test
+fixtures must use it so tests exercise the same providers, logging, routes,
+middleware, and public asset mount as the running application.
 
 Authentication, Sessions, Mail, and native Views remain framework-dependent;
 check the framework documentation and issue #1 before documenting or using

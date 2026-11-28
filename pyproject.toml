@@ -69,4 +69,4 @@ module-name = ["app", "bootstrap", "database", "routes"]
 module-root = ""
 
 [tool.uv.sources]
-titanspan = { git = "https://github.com/titanspan/framework.git", rev = "e023826e4eddf5e4e744b78a5f8e6541dabe74bb" }
+titanspan = { git = "https://github.com/titanspan/framework.git", rev = "9d363041c58e85e422600ccff10d5a0b37e8e291" }

@@ -5,7 +5,7 @@ from shutil import copy2
 
 import pytest
 from app.models.user import User
-from bootstrap.app import create_application
+from bootstrap.app import configure_application, create_application
 from titanspan.console import Console
 from titanspan.console.testing import ConsoleTester
 from titanspan.database import (
@@ -42,8 +42,16 @@ def test_sqlite_migration_factory_and_seeder_use_native_apis(
     migration_directory = tmp_path / "database" / "migrations" / "versions"
     migration_directory.mkdir(parents=True)
     copy2(migration_source, migration_directory / migration_source.name)
+    route_directory = tmp_path / "routes"
+    route_directory.mkdir()
+    for route_name in ("web.py", "api.py"):
+        copy2(
+            _APPLICATION_ROOT / "routes" / route_name,
+            route_directory / route_name,
+        )
     test_application = ApplicationTest(
         base_path=tmp_path,
+        application_factory=configure_application,
         config={
             "database": {
                 "default": "sqlite",
@@ -90,6 +98,7 @@ def test_sqlite_migration_factory_and_seeder_use_native_apis(
 
     verification = ApplicationTest(
         base_path=tmp_path,
+        application_factory=configure_application,
         config={
             "database": {
                 "default": "sqlite",
