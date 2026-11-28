@@ -21,8 +21,9 @@ conventional, runnable, and focused on application-owned code.
 
 - `bootstrap/app.py` is the canonical application composition root. Preserve
   Foundation's lifecycle and add only app-owned providers or settings.
-- `bootstrap/providers.py` lists app-owned providers and supplies fresh
-  instances to native testing helpers.
+- `bootstrap/providers.py` lists app-owned provider types and creates fresh
+  instances for hosts that explicitly compose them; native tests discover the
+  declared provider entry points.
 - `bootstrap/cache/` is reserved for generated framework bootstrap artifacts.
 - `config/` contains trusted Titanspan configuration mappings. Map environment
   values explicitly through Titanspan's `env` helper and use accepted native
@@ -54,26 +55,34 @@ providers from application code. `AppServiceProvider` owns application
 bindings; `AppQueueServiceProvider` extends the native Queue provider only to
 register trusted application jobs.
 
-The current pinned revision provides infrastructure-free defaults for
-in-memory Cache, local Filesystem, Argon2id Hashing, console Logging, and
-synchronous Queue execution. Redis Cache and Redis or RabbitMQ Queue
-connections may be selected when their framework driver integrations are
-installed. Do not make those external services necessary to install or start
-the application.
+The pinned framework revision provides infrastructure-free defaults for
+in-memory Cache, local Filesystem, Argon2id Hashing, console Logging,
+synchronous Queue execution, and local SQLite. The Database provider and
+Console commands are native and automatic. Redis Cache and Redis or RabbitMQ
+Queue connections may be selected when their optional driver integrations
+are installed. Do not make those external services necessary to install or
+start the application.
 
-Database does not yet have verified standard-install dependencies, provider,
-or commands at the pinned revision. Do not add speculative Database
-configuration, models, migrations, factories, or seeders. Authentication,
-Sessions, Mail, and native Views also remain framework-dependent; check the
-framework documentation and issue #1 before documenting or using them.
+`config/database.py` maps `DB_CONNECTION` and `DB_DATABASE` into the native
+Database configuration. The default SQLite file is
+`database/titanspan.sqlite` and remains ignored. Use the native
+`titanspan.database.Model`, `Schema`, `Migration`, `Model.factory()`, and
+`Seeder` APIs; never add an app-owned ORM, engine, migration runner, or seeder
+runtime. The sample User table and DatabaseSeeder are application-owned.
 
-The native global Console discovers built-in commands and app command entry
-points, but its public API does not currently accept this application's full
-bootstrap factory while retaining the built-in catalog. Likewise, native
-`ApplicationTest` helpers accept providers and configuration rather than a
-complete factory. Preserve focused coverage of both the native helpers and
-`bootstrap.app.create_application`; track missing framework contracts in
-issue #1 instead of adding duplicate runtimes.
+`RequestIdMiddleware` uses Titanspan's native `HttpMiddleware` contract and is
+registered by the canonical application builder. `app.console` uses the
+native `Console` with `bootstrap.app.create_application` and retains the
+framework command catalog. Native `ApplicationTest` helpers still construct
+their own Application from supported configuration and provider inputs; they
+do not accept the complete app factory at pinned framework revision
+`e023826e4eddf5e4e744b78a5f8e6541dabe74bb`. Keep focused tests for the native
+helpers and the production bootstrap, and track this missing framework
+contract in issue #1 rather than adding a replacement test runtime.
+
+Authentication, Sessions, Mail, and native Views remain framework-dependent;
+check the framework documentation and issue #1 before documenting or using
+them.
 
 ## Engineering standards
 
@@ -96,6 +105,8 @@ issue #1 instead of adding duplicate runtimes.
 - `make install` installs the locked project and development dependencies.
 - `make dev` starts the local ASGI application.
 - `make console ARGS="about"` runs the native Titanspan command catalog.
+- `make console ARGS="migrate"` applies native SQLite migrations.
+- `make console ARGS="db:seed --force"` runs the application seeder.
 - `make test` runs unit and integration tests.
 - `make lint`, `make format`, `make typecheck`, and `make syntax` run
   individual checks.

@@ -32,7 +32,7 @@ dev = [
 [tool.ruff]
 line-length = 80
 target-version = "py312"
-src = ["app", "bootstrap", "config", "routes", "tests"]
+src = ["app", "bootstrap", "config", "database", "routes", "tests"]
 
 [tool.ruff.lint]
 select = ["ANN", "B", "D", "E", "F", "I"]
@@ -47,7 +47,7 @@ quote-style = "double"
 [tool.pyright]
 pythonVersion = "3.12"
 typeCheckingMode = "strict"
-include = ["app", "bootstrap", "config", "routes", "tests"]
+include = ["app", "bootstrap", "config", "database", "routes", "tests"]
 
 [tool.pytest.ini_options]
 addopts = "-ra"
@@ -65,8 +65,8 @@ package = true
 default-groups = ["dev"]
 
 [tool.uv.build-backend]
-module-name = ["app", "bootstrap", "routes"]
+module-name = ["app", "bootstrap", "database", "routes"]
 module-root = ""
 
 [tool.uv.sources]
-titanspan = { git = "https://github.com/titanspan/framework.git", rev = "89193f6151dee246d19011c8b1a16696e099c98a" }
+titanspan = { git = "https://github.com/titanspan/framework.git", rev = "e023826e4eddf5e4e744b78a5f8e6541dabe74bb" }

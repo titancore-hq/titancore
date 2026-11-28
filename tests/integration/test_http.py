@@ -42,6 +42,10 @@ def test_production_bootstrap_serves_only_public_assets() -> None:
     """Mount the tracked public assets and close the canonical application."""
     application = create_application()
     with TestClient(application.asgi) as client:
+        health = client.get("/health")
+        assert health.status_code == 200
+        assert health.headers["x-request-id"]
+
         asset = client.get("/assets/titanspan-mark.png")
         assert asset.status_code == 200
         assert asset.headers["content-type"] == "image/png"

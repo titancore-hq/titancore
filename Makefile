@@ -22,27 +22,27 @@ dev: ## Start the local ASGI application with reload enabled
 	uv run uvicorn app.asgi:app --reload
 
 console: ## Run the unified native catalog (pass ARGS="about")
-	uv run titanspan $(ARGS)
+	uv run python -m app.console $(ARGS)
 
-test: test-unit test-integration ## Run unit and HTTP integration tests
+test: test-unit test-integration ## Run unit and application integration tests
 
 test-unit: ## Run isolated application tests
 	uv run pytest tests/unit
 
-test-integration: ## Run real ASGI application tests
+test-integration: ## Run real application and framework integration tests
 	uv run pytest tests/integration
 
 lint: ## Check Python source with Ruff
-	uv run ruff check app bootstrap config routes tests
+	uv run ruff check app bootstrap config database routes tests
 
 format: ## Format Python source with Ruff
-	uv run ruff format app bootstrap config routes tests
+	uv run ruff format app bootstrap config database routes tests
 
 format-check: ## Check Ruff formatting without changing files
-	uv run ruff format --check app bootstrap config routes tests
+	uv run ruff format --check app bootstrap config database routes tests
 
 syntax: ## Compile application and test Python files
-	uv run python -m compileall -q app bootstrap config routes tests
+	uv run python -m compileall -q app bootstrap config database routes tests
 
 typecheck: ## Run strict Pyright checks
 	uv run pyright

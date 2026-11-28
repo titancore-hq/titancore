@@ -19,8 +19,9 @@ native infrastructure.
 
 The framework is pre-alpha and is not published on PyPI. This project pins a
 verified framework commit from `main` in `uv.lock`. The starter demonstrates
-Foundation, configuration, dependency injection, HTTP, Routing, Console,
-Cache, Filesystem, Hashing, Logging, and synchronous Queue execution. Other
+Foundation, configuration, dependency injection, HTTP and native middleware,
+Routing, Console, SQLite Database, Cache, Filesystem, Hashing, Logging, and
+synchronous Queue execution. Other
 capabilities remain under development; see the
 [framework roadmap](https://github.com/titanspan/framework/blob/main/ROADMAP.md)
 and [integration requirements](https://github.com/titanspan/titanspan/issues/1).
@@ -62,6 +63,7 @@ run locally without external infrastructure:
   from `public/assets/`.
 - Hashing uses Argon2id.
 - Logging writes to the console.
+- Database uses SQLite at `database/titanspan.sqlite`.
 
 Review `.env.example` for supported environment values. Keep credentials in
 your local environment, do not commit `.env`, and keep debug mode disabled in
@@ -93,9 +95,8 @@ uv run uvicorn app.asgi:app --host 0.0.0.0 --port 8000
 
 Foundation owns the application lifecycle, request context, routing,
 validation responses, and generic error handling. `bootstrap/app.py` is the
-canonical ASGI composition root. The framework's current global Console does
-not expose a public way to use this factory while retaining its built-in
-command catalog; see the tracked [framework integration requirement](https://github.com/titanspan/titanspan/issues/1).
+canonical ASGI composition root. `make console` runs the native Console with
+this canonical factory.
 
 ## Console and development commands
 
@@ -107,12 +108,17 @@ make console ARGS="about"
 make console ARGS="route:list"
 make console ARGS="config:validate"
 make console ARGS="inspire"
+make console ARGS="db:show"
+make console ARGS="migrate"
+make console ARGS="db:seed --force"
 ```
 
-The Console and ASGI server use native application discovery from the project
-root. Database migration and seeding commands are not available in the pinned
-framework revision; SQLite integration is tracked in
-[issue #1](https://github.com/titanspan/titanspan/issues/1). A Queue worker
+The native Database commands apply and inspect Alembic migrations and run
+trusted application seeders. `migrate` and `db:seed` prompt before changing
+data; `--force` skips the prompt for local automation. `DatabaseSeeder` creates
+the deterministic sample user only when it is absent. The SQLite file is
+ignored by Git and can be moved with `DB_DATABASE`. HTTP responses include an
+`X-Request-ID` header from the app-owned native middleware. A Queue worker
 requires a configured queued backend and its driver integration; the default
 sync connection executes jobs inline and does not need a worker.
 
@@ -135,7 +141,9 @@ GNU Make targets:
 ```text
 app/
   http/controllers/       Application HTTP actions
+  http/middleware/        Native request middleware
   jobs/                   Trusted native Queue jobs
+  models/                 Native application models
   providers/              Application-specific container bindings
   services/               Application business logic
 bootstrap/
@@ -143,7 +151,9 @@ bootstrap/
   providers.py            Shared application provider inventory
   cache/                  Framework-generated bootstrap artifacts
 config/                   Native component configuration
-database/                 Database integration notes; native APIs pending
+database/
+  migrations/             Native Alembic revisions
+  seeders/                Trusted native Database seeders
 public/assets/            Publicly served branding and CSS
 routes/
   api.py                  JSON API routes
@@ -156,7 +166,7 @@ storage/
   logs/                   Local file logs when selected
 tests/
   conftest.py             Shared native application test helpers
-  integration/            Framework, HTTP, Console, and Queue behavior
+  integration/            Framework, HTTP, Console, Queue, and Database
   unit/                   Isolated application behavior
 ```
 
@@ -174,10 +184,14 @@ make ci
 ```
 
 Integration tests use Titanspan's application testing helpers for HTTP,
-configuration, and Queue behavior, and exercise the canonical ASGI bootstrap
-and its shutdown lifecycle. The framework test helpers currently accept
-provider inventories rather than the complete application factory; that
-integration gap is recorded in [issue #1](https://github.com/titanspan/titanspan/issues/1).
+configuration, Queue, and Database behavior. The SQLite test applies the real
+revision, exercises the native model, factory, and seeder against a temporary
+database, then rolls back through Titanspan's Database testing context. HTTP
+tests exercise the canonical ASGI bootstrap, native middleware, public
+assets, and shutdown. At the pinned framework revision
+`e023826e4eddf5e4e744b78a5f8e6541dabe74bb`, native test helpers still do not
+accept the complete application factory; that remaining contract is tracked in
+[issue #1](https://github.com/titanspan/titanspan/issues/1).
 
 ## Documentation and contribution
 

@@ -1,25 +1,26 @@
-# Database integration
+# Application Database example
 
-The framework revision pinned in `pyproject.toml` still packages Database as
-an optional component. Its `database` extra supplies SQLAlchemy, Alembic, and
-SQLite support; Foundation selects the Database provider only when those
-dependencies are installed, and the framework Console registers Database
-commands conditionally.
+The pinned Titanspan revision includes Database, Alembic, and `aiosqlite` in
+the standard framework installation. Foundation registers its Database
+provider, and the native Console includes migration and seeding commands.
+Application-owned configuration is in `config/database.py`; by default it
+uses `database/titanspan.sqlite` beneath the application root. Set
+`DB_DATABASE` to select a different path.
 
-The application pins framework revision
-`ab0538c4cdeaa6d69fbaaf8b54eabd5eafca7be3`. At this revision, the clean
-standard installation has no verified native Database provider or Database
-Console commands.
+The example User model and factory defaults are in `app/models/user.py`. The
+initial users-table revision is in `database/migrations/versions/`, and
+`database/seeders/database_seeder.py` contains the repeatable local seeder.
+The framework owns the model, migration, factory, and seeder runtime.
 
-This application keeps the conventional migration, factory, and seeder
-responsibilities documented for later native files. It does not add the
-framework extra, duplicate its dependencies, register an optional built-in
-provider, or create speculative Database configuration and models. The
-framework integration prerequisite is to make Database dependencies,
-automatic provider registration, and Console registration part of the
-standard installation. Then add SQLite configuration, the User model and
-migration, a factory, a seeder, and native integration tests against the
-verified public APIs.
+From the repository root, apply the migration and insert the sample user with:
 
-Follow the canonical [Database integration issue](https://github.com/titanspan/titanspan/issues/1)
-for the capability snapshot and acceptance criteria.
+```sh
+make console ARGS="migrate"
+make console ARGS="db:seed --force"
+make console ARGS="db:show --counts"
+```
+
+The integration test uses a temporary SQLite file, applies the checked-in
+revision, exercises model persistence, factory creation, seeder discovery and
+native database assertions, then verifies the native test transaction rolls
+back its rows.

@@ -1626,7 +1626,7 @@ wheels = [
 [[package]]
 name = "titanspan"
 version = "0.1.0.dev0"
-source = { git = "https://github.com/titanspan/framework.git?rev=89193f6151dee246d19011c8b1a16696e099c98a#89193f6151dee246d19011c8b1a16696e099c98a" }
+source = { git = "https://github.com/titanspan/framework.git?rev=e023826e4eddf5e4e744b78a5f8e6541dabe74bb#e023826e4eddf5e4e744b78a5f8e6541dabe74bb" }
 dependencies = [
     { name = "aiosqlite" },
     { name = "alembic" },
@@ -1676,7 +1676,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "fastapi", specifier = ">=0.115,<1" },
-    { name = "titanspan", git = "https://github.com/titanspan/framework.git?rev=89193f6151dee246d19011c8b1a16696e099c98a" },
+    { name = "titanspan", git = "https://github.com/titanspan/framework.git?rev=e023826e4eddf5e4e744b78a5f8e6541dabe74bb" },
     { name = "uvicorn", specifier = ">=0.34,<1" },
 ]
 

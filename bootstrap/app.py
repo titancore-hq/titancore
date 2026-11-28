@@ -8,6 +8,7 @@ from collections.abc import Mapping
 from pathlib import Path
 from typing import cast
 
+from app.http.middleware.request_id import RequestIdMiddleware
 from fastapi.staticfiles import StaticFiles
 from titanspan import Application
 from titanspan.config import ConfigManager
@@ -38,6 +39,7 @@ def create_application(
         Application.builder()
         .with_base_path(_APPLICATION_ROOT)
         .discover_providers()
+        .with_http_middleware(RequestIdMiddleware)
         .with_logging(_logging_configuration())
     )
     for provider in additional_providers:
