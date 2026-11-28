@@ -9,10 +9,10 @@ permissions:
   contents: read
 
 jobs:
-  quality:
-    name: Quality checks
+  checks:
+    name: Syntax, lint, types, and tests
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -26,5 +26,43 @@ jobs:
       - name: Install the supported Python version
         run: uv python install
 
-      - name: Run application quality checks
-        run: make ci
+      - name: Install locked dependencies
+        run: uv sync --locked
+
+      - name: Check syntax
+        run: make syntax
+
+      - name: Lint
+        run: make lint
+
+      - name: Check formatting
+        run: make format-check
+
+      - name: Type check
+        run: make typecheck
+
+      - name: Run unit tests
+        run: make test-unit
+
+      - name: Run integration tests
+        run: make test-integration
+
+  build:
+    name: Build distributions
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version: "0.13.7"
+          enable-cache: true
+
+      - name: Install the supported Python version
+        run: uv python install
+
+      - name: Build source distribution and wheel
+        run: uv build
