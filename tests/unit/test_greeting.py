@@ -1,6 +1,6 @@
-"""Test the greeting service without starting external infrastructure.
+"""Test the application greeting without framework infrastructure.
 
-This unit check exercises the application's business rule in isolation.
+This unit test checks the service's concrete business behavior.
 """
 
 import pytest
@@ -8,11 +8,11 @@ from app.services.greeting import GreetingService
 
 
 @pytest.mark.unit
-def test_greeting_uses_application_name_and_recipient() -> None:
-    """Include both configured application and recipient in the message.
+def test_welcome_message_uses_application_name() -> None:
+    """Include the configured application name in the welcome message.
 
-    The exact result verifies that both input values reach the service.
+    The result reflects the value passed when the service is constructed.
     """
     greeting = GreetingService("Example App")
 
-    assert greeting.greet("Ada") == "Hello from Example App, Ada!"
+    assert greeting.welcome_message() == "Hello from Example App."

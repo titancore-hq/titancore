@@ -1,0 +1,15 @@
+services:
+  app:
+    image: ${TITANSPAN_APP_IMAGE:-titanspan-app:local}
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "127.0.0.1:${TITANSPAN_APP_PORT:-8000}:8000"
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true

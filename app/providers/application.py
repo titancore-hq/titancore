@@ -1,30 +1,25 @@
-"""Declare application-specific service and Queue provider behavior.
+"""Declare application services through the framework's Dishka boundary.
 
-Foundation continues to register all other native framework providers.
+Application-owned construction stays with the skeleton.
 """
 
-from app.jobs.greet import GreetRecipient
+from config.settings import AppSettings
+from titanspan.dependencies import Provider, Scope, provide
+
 from app.services.greeting import GreetingService
-from titanspan.contracts.container import ServiceRegistry
-from titanspan.contracts.foundation import ServiceProvider
-from titanspan.queue import QueueServiceProvider
 
 
-class AppServiceProvider(ServiceProvider):
-    """Bind services owned by the application to Titanspan's Container."""
+class ApplicationProvider(Provider):
+    """Provide services scoped to the application lifetime."""
 
-    def register(self, container: ServiceRegistry) -> None:
-        """Register the greeting service used by the API example.
+    @provide(scope=Scope.APP)
+    def greeting_service(self, settings: AppSettings) -> GreetingService:
+        """Build the greeting service from application settings.
 
         Args:
-            container: Canonical application service registry.
+            settings: Validated settings registered during bootstrap.
+
+        Returns:
+            A service containing the configured application name.
         """
-        container.singleton(GreetingService, GreetingService)
-
-
-class AppQueueServiceProvider(QueueServiceProvider):
-    """Replace Queue's default provider with this application's trusted jobs."""
-
-    def __init__(self) -> None:
-        """Register only job classes owned by this application."""
-        super().__init__(jobs=(GreetRecipient,))
+        return GreetingService(settings.app_name)

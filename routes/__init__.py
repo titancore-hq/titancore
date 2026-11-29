@@ -1,1 +1,4 @@
-"""Native HTTP and Console discovery hooks for the application."""
+"""Collect application HTTP endpoints implemented with FastAPI.
+
+Route matching and response handling remain delegated to FastAPI.
+"""

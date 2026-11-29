@@ -18,21 +18,7 @@ build/
 
 # Runtime output
 *.log
-*.db
 *.sqlite
 *.sqlite3
-# Native MigrationManager creates these Alembic support files at runtime.
-/database/migrations/env.py
-/database/migrations/script.py.mako
-/bootstrap/cache/*
-!/bootstrap/cache/.gitignore
-/storage/app/private/*
-!/storage/app/private/.gitignore
-/storage/app/public/*
-!/storage/app/public/.gitignore
-/storage/framework/cache/*
-!/storage/framework/cache/.gitignore
-/storage/framework/testing/*
-!/storage/framework/testing/.gitignore
 /storage/logs/*
 !/storage/logs/.gitignore

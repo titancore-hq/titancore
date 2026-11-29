@@ -1,45 +1,24 @@
-"""Provide the application greeting used by HTTP and Console examples.
+"""Provide the application greeting used by its welcome endpoint.
 
-The service keeps the sample business rule independent of each entrypoint.
+This small service keeps displayed application identity out of route code.
 """
-
-from typing import Annotated
-
-from titanspan.container import FromConfig
 
 
 class GreetingService:
-    """Create greetings using the application's configured name.
+    """Create a greeting from the configured application name."""
 
-    The name comes from the native configuration repository.
-    """
-
-    def __init__(
-        self,
-        application_name: Annotated[str, FromConfig("app.name")],
-    ) -> None:
-        """Retain the configured name for each greeting.
+    def __init__(self, application_name: str) -> None:
+        """Store the application name for subsequent greeting calls.
 
         Args:
-            application_name: Name loaded from the application config.
+            application_name: Name selected by application settings.
         """
         self._application_name = application_name
 
-    @property
-    def application_name(self) -> str:
-        """Return the configured application name.
-
-        The value is fixed for this service instance.
-        """
-        return self._application_name
-
-    def greet(self, name: str) -> str:
-        """Create a greeting for one recipient.
-
-        Args:
-            name: Recipient to greet.
+    def welcome_message(self) -> str:
+        """Return a welcome message for the current application.
 
         Returns:
-            A greeting containing the configured application name.
+            A short message containing the configured application name.
         """
-        return f"Hello from {self._application_name}, {name}!"
+        return f"Hello from {self._application_name}."

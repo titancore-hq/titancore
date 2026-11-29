@@ -1,1 +1,1 @@
-"""Canonical application composition and provider inventory."""
+"""Build the canonical Titanspan application."""

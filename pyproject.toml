@@ -5,25 +5,15 @@ build-backend = "uv_build"
 [project]
 name = "titanspan-app"
 version = "0.1.0"
-description = "The official application skeleton for the Titanspan framework."
+description = "The official application skeleton for Titanspan."
 readme = "README.md"
 requires-python = ">=3.12"
 license = "MIT"
-dependencies = [
-    "fastapi>=0.115,<1",
-    "titanspan>=0.1.0.dev0,<0.2.0",
-    "uvicorn>=0.34,<1",
-]
-
-[project.entry-points."titanspan.providers"]
-application = "bootstrap.providers:AppServiceProvider"
-queue = "bootstrap.providers:AppQueueServiceProvider"
-
-[project.entry-points."titanspan.commands"]
-inspire = "routes.console:inspire"
+dependencies = ["titanspan>=0.1.0.dev0,<0.2.0", "uvicorn>=0.34,<1"]
 
 [dependency-groups]
 dev = [
+    "httpx2>=2.16,<3",
     "pyright>=1.1.400,<2",
     "pytest>=8.3,<10",
     "ruff>=0.14,<0.15",
@@ -32,7 +22,7 @@ dev = [
 [tool.ruff]
 line-length = 80
 target-version = "py312"
-src = ["app", "bootstrap", "config", "database", "routes", "tests"]
+src = ["app", "bootstrap", "config", "routes", "tests"]
 
 [tool.ruff.lint]
 select = ["ANN", "B", "D", "E", "F", "I"]
@@ -47,7 +37,7 @@ quote-style = "double"
 [tool.pyright]
 pythonVersion = "3.12"
 typeCheckingMode = "strict"
-include = ["app", "bootstrap", "config", "database", "routes", "tests"]
+include = ["app", "bootstrap", "config", "routes", "tests"]
 
 [tool.pytest.ini_options]
 addopts = "-ra"
@@ -65,8 +55,9 @@ package = true
 default-groups = ["dev"]
 
 [tool.uv.build-backend]
-module-name = ["app", "bootstrap", "database", "routes"]
+module-name = ["app", "bootstrap", "config", "routes"]
 module-root = ""
 
-[tool.uv.sources]
-titanspan = { git = "https://github.com/titanspan/framework.git", rev = "9d363041c58e85e422600ccff10d5a0b37e8e291" }
+[tool.uv.sources.titanspan]
+git = "https://github.com/titanspan/framework.git"
+rev = "2a916d1f6ab310df4a910f515d8d427d2f6ac427"

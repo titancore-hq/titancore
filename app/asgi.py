@@ -1,6 +1,6 @@
-"""Expose the canonical Titanspan ASGI application to an ASGI server.
+"""Expose the application to ASGI servers.
 
-The module exports the single instance created by the bootstrap factory.
+The bootstrap module creates and configures the canonical app instance.
 """
 
 from __future__ import annotations

@@ -1,46 +1,34 @@
-"""Verify the canonical hook preserves native application composition."""
+"""Verify canonical application construction and lifecycle boundaries.
 
-from pathlib import Path
+These checks exercise the retained framework application directly.
+"""
 
 import pytest
-from bootstrap.app import configure_application
-from titanspan.testing import ApplicationTest
+from config.settings import APPLICATION_ROOT
+from titanspan import Application, ApplicationLifecycleError
 
 
 @pytest.mark.integration
-def test_configure_application_preserves_test_root_and_overrides(
-    tmp_path: Path,
+def test_bootstrap_resolves_application_root(
+    application: Application,
 ) -> None:
-    """Keep the root and logging overrides selected by native tests.
+    """Use the skeleton root for application-relative resources.
 
     Args:
-        tmp_path: Isolated root used by Titanspan's native test helper.
+        application: Composed application supplied by the shared fixture.
     """
-    config_directory = tmp_path / "config"
-    config_directory.mkdir()
-    app_configuration = config_directory / "app.py"
-    app_configuration.write_text(
-        'config = {"name": "Test root", "env": "test", "debug": False}\n',
-        encoding="utf-8",
-    )
-    application_test = ApplicationTest(
-        base_path=tmp_path,
-        config={
-            "logging": {
-                "default": "test-console",
-                "channels": {
-                    "test-console": {
-                        "driver": "console",
-                        "level": "warning",
-                    },
-                },
-            },
-        },
-        application_factory=configure_application,
-    )
+    assert application.base_path == APPLICATION_ROOT
+    assert application.asgi.debug is False
 
-    with application_test:
-        application = application_test.application
-        assert application.base_path == tmp_path.resolve()
-        assert application.config.get("app.name") == "Test root"
-        assert application.logging.get_default_channel() == "test-console"
+
+@pytest.mark.integration
+def test_services_require_the_application_lifespan(
+    application: Application,
+) -> None:
+    """Reject container access before application startup.
+
+    Args:
+        application: Composed application supplied by the shared fixture.
+    """
+    with pytest.raises(ApplicationLifecycleError):
+        _ = application.services

@@ -1,86 +1,40 @@
-"""Compose the canonical Titanspan application for ASGI hosts.
+"""Compose framework services and FastAPI endpoints for the application.
 
-Native framework providers are automatic. Trusted application providers are
-discovered from this project's declared ``titanspan.providers`` entry points.
+Titanspan owns the application lifecycle and Dishka container integration.
+FastAPI and Starlette own HTTP routing and static-file serving.
 """
 
-from pathlib import Path
-
-from app.http.middleware.request_id import RequestIdMiddleware
+from app.providers.application import ApplicationProvider
+from config.settings import APPLICATION_ROOT, AppSettings
 from fastapi.staticfiles import StaticFiles
-from titanspan.contracts.foundation import ServiceProvider
-from titanspan.foundation import Application, ApplicationBuilder
-from titanspan.routing import Router
+from routes.web import router
+from titanspan import Application
 
-_APPLICATION_ROOT = Path(__file__).resolve().parents[1]
-_PUBLIC_ASSETS = _APPLICATION_ROOT / "public" / "assets"
+PUBLIC_ASSETS = APPLICATION_ROOT / "public" / "assets"
 
 
 def create_application(
-    *additional_providers: ServiceProvider,
+    settings: AppSettings | None = None,
 ) -> Application:
-    """Build the application from its root and trusted provider inventory.
-
-    Configuration is loaded by Titanspan from ``config/`` under the
-    application root. Routes are discovered from ``routes/web.py`` and
-    ``routes/api.py`` during startup. The canonical builder composition is
-    completed by :func:`configure_application`.
+    """Build the canonical application with its settings and provider.
 
     Args:
-        *additional_providers: Host-specific providers, such as the native
-            Console output binding, added to the same composition.
+        settings: Optional validated settings, useful for isolated hosts.
 
     Returns:
-        One fully composed, not-yet-started Titanspan application.
+        The composed application before its ASGI lifespan starts.
     """
-    builder = (
-        Application.builder()
-        .with_base_path(_APPLICATION_ROOT)
-        .discover_providers()
+    selected_settings = settings if settings is not None else AppSettings()
+    application = Application(
+        base_path=APPLICATION_ROOT,
+        providers=(ApplicationProvider(),),
+        settings=selected_settings,
     )
-    for provider in additional_providers:
-        builder.with_service_provider(provider)
-
-    return configure_application(builder)
-
-
-def configure_application(builder: ApplicationBuilder) -> Application:
-    """Complete canonical app settings on a native application builder.
-
-    This hook is shared by ASGI hosts, the native Console, and Titanspan's
-    synchronous and asynchronous application test helpers.
-
-    Args:
-        builder: Framework builder with root, configuration, and providers
-            already selected by the caller.
-
-    Returns:
-        One fully composed, not-yet-started Titanspan application.
-    """
-    application = (
-        builder.with_route_middleware_alias("request-id", RequestIdMiddleware)
-        .configure_route_middleware(_configure_route_middleware)
-        .build()
-    )
+    application.asgi.debug = selected_settings.debug
+    application.asgi.include_router(router)
     application.asgi.mount(
         "/assets",
-        StaticFiles(directory=_PUBLIC_ASSETS),
+        StaticFiles(directory=PUBLIC_ASSETS),
         name="public-assets",
     )
     return application
-
-
-def _configure_route_middleware(router: Router) -> None:
-    """Attach the request ID middleware to conventional route groups.
-
-    Args:
-        router: Application-owned Router configured before startup.
-    """
-    router.configure_middleware_group(
-        "web",
-        append=("request-id",),
-    )
-    router.configure_middleware_group(
-        "api",
-        append=("request-id",),
-    )

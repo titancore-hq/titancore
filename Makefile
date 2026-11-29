@@ -1,50 +1,80 @@
 .DEFAULT_GOAL := help
 
-.PHONY: help setup install dev console test test-unit test-integration lint format \
-	format-check syntax typecheck ci
+.PHONY: help install setup dev test test-unit test-integration lint format \
+	format-check syntax typecheck lock-check check build docker-check ci clean
 
-help: ## Show available development commands
+UV_RUN := uv run --locked
+
+help: ## Show development commands
 	@awk 'BEGIN {FS = ":.*## "} /^[a-zA-Z_-]+:.*## / {printf "%-18s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
 
-install: ## Install the locked application and development dependencies
+install: ## Install locked application and development dependencies
 	uv sync --locked
 
-setup: install ## Install dependencies and safely prepare local directories
-	@mkdir -p storage/app/private storage/app/public
-	@mkdir -p storage/framework/cache storage/framework/testing storage/logs
+setup: install ## Install dependencies and safely prepare local files
+	@mkdir -p storage/logs
 	@if test -e .env; then \
 		printf '%s\n' '.env exists; leaving it unchanged'; \
 	else \
-		cp -n .env.example .env; \
+		cp .env.example .env; \
 	fi
 
-dev: ## Start the local ASGI application with reload enabled
-	uv run uvicorn app.asgi:app --reload
+dev: ## Start the local FastAPI application with reload enabled
+	$(UV_RUN) uvicorn app.asgi:app --reload
 
-console: ## Run the unified native catalog (pass ARGS="about")
-	uv run python -m app.console $(ARGS)
+test: ## Run all unit and integration tests
+	$(UV_RUN) pytest -q
 
-test: test-unit test-integration ## Run unit and application integration tests
+test-unit: ## Run isolated application behavior tests
+	$(UV_RUN) pytest tests/unit -m unit -q
 
-test-unit: ## Run isolated application tests
-	uv run pytest tests/unit
-
-test-integration: ## Run real application and framework integration tests
-	uv run pytest tests/integration
+test-integration: ## Run real application and HTTP integration tests
+	$(UV_RUN) pytest tests/integration -m integration -q
 
 lint: ## Check Python source with Ruff
-	uv run ruff check app bootstrap config database routes tests
+	$(UV_RUN) ruff check .
 
 format: ## Format Python source with Ruff
-	uv run ruff format app bootstrap config database routes tests
+	$(UV_RUN) ruff format .
 
-format-check: ## Check Ruff formatting without changing files
-	uv run ruff format --check app bootstrap config database routes tests
+format-check: ## Verify Ruff formatting without changes
+	$(UV_RUN) ruff format --check .
 
-syntax: ## Compile application and test Python files
-	uv run python -m compileall -q app bootstrap config database routes tests
+syntax: ## Parse maintained Python source and tests
+	$(UV_RUN) python -m compileall -q app bootstrap config routes tests
 
 typecheck: ## Run strict Pyright checks
-	uv run pyright
+	$(UV_RUN) pyright
 
-ci: install lint format-check syntax typecheck test ## Run the local CI checks
+lock-check: ## Verify project metadata matches uv.lock
+	uv lock --check
+
+check: lock-check lint format-check syntax typecheck test ## Run all local quality checks
+
+build: ## Build the application wheel and source archive
+	uv build
+
+docker-check: ## Verify the container with its real HTTP health check
+	@set -eu; \
+	project="titanspan-app-check-$$$$"; \
+	image="titanspan-app:check-$$$$"; \
+	cleanup() { \
+		status=$$?; \
+		docker compose --project-name "$$project" down --rmi local \
+			--remove-orphans >/dev/null 2>&1 || true; \
+		docker image rm "$$image" >/dev/null 2>&1 || true; \
+		trap - EXIT; \
+		exit "$$status"; \
+	}; \
+	trap cleanup EXIT; \
+	export TITANSPAN_APP_IMAGE="$$image"; \
+	docker compose --project-name "$$project" config --quiet; \
+	docker compose --project-name "$$project" build; \
+	docker compose --project-name "$$project" up --detach --wait \
+		--wait-timeout 60
+
+ci: check build docker-check ## Run canonical application CI checks
+
+clean: ## Remove local test, build, and Python cache artifacts
+	rm -rf .pytest_cache .ruff_cache .pyright .coverage htmlcov \
+		build dist

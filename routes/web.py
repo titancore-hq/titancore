@@ -1,26 +1,63 @@
-"""Register browser-facing welcome and health routes.
+"""Declare the skeleton's welcome and health endpoints with FastAPI.
 
-Foundation discovers this module through the native route hook.
+Dishka injects application settings and the registered greeting service.
 """
 
-from app.http.controllers.welcome import WelcomeController
-from titanspan.routing import Router
+from html import escape
+
+from app.services.greeting import GreetingService
+from config.settings import AppSettings
+from fastapi import APIRouter
+from fastapi.responses import HTMLResponse
+from titanspan.dependencies import FromDishka, inject
+
+router = APIRouter()
 
 
-def health() -> dict[str, str]:
-    """Return the local application health status.
-
-    Returns:
-        A JSON-ready status mapping.
-    """
-    return {"status": "ok"}
-
-
-def register_routes(router: Router) -> None:
-    """Attach native routes to the application-owned Router.
+@router.get("/", response_class=HTMLResponse)
+@inject
+async def welcome(
+    greeting: FromDishka[GreetingService],
+) -> HTMLResponse:
+    """Render the branded welcome page.
 
     Args:
-        router: Route catalog supplied by Titanspan during startup.
+        greeting: Application service resolved through Dishka.
+
+    Returns:
+        The HTML welcome page with a safely escaped message.
     """
-    router.get("/", (WelcomeController, "index")).name("welcome")
-    router.get("/health", health).name("health")
+    message = escape(greeting.welcome_message())
+    content = (
+        '<!doctype html><html lang="en"><head>'
+        '<meta charset="utf-8"><meta name="viewport" '
+        'content="width=device-width, initial-scale=1">'
+        "<title>Titanspan</title>"
+        '<link rel="stylesheet" href="/assets/app.css">'
+        '</head><body><main class="welcome">'
+        '<img class="mark" src="/assets/titanspan-mark.png" '
+        'alt="Titanspan mark">'
+        f'<p class="eyebrow">{message}</p>'
+        "<h1>Engineer beyond limits.</h1>"
+        '<p class="intro">Build your application on a small, '
+        "dependency-first framework foundation.</p>"
+        '<a href="/health">Check application health</a>'
+        "</main></body></html>"
+    )
+    return HTMLResponse(content)
+
+
+@router.get("/health")
+@inject
+async def health(
+    settings: FromDishka[AppSettings],
+) -> dict[str, str]:
+    """Return configured application identity and health status.
+
+    Args:
+        settings: Application settings resolved through Dishka.
+
+    Returns:
+        A JSON-compatible readiness response.
+    """
+    return {"application": settings.app_name, "status": "ok"}
