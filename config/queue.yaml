@@ -1,0 +1,21 @@
+# config/queue.yaml
+# Configure queue connections with synchronous and external brokers.
+# The default connection runs without an external broker.
+
+default_connection: ${QUEUE_CONNECTION:-sync}
+default_queue: ${QUEUE_DEFAULT_QUEUE:-default}
+namespace: ${QUEUE_NAMESPACE:-titanspan}
+
+connections:
+  sync:
+    driver: sync
+
+  redis:
+    driver: redis_stream
+    options:
+      url: ${QUEUE_REDIS_URL:-redis://127.0.0.1:6379/0}
+
+  rabbitmq:
+    driver: rabbitmq
+    options:
+      url: ${QUEUE_RABBITMQ_URL:-amqp://localhost:5672/%2F}

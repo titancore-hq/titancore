@@ -1,0 +1,6 @@
+# config/app.yaml
+
+name: ${APP_NAME: -Titanspan}
+env: ${APP_ENV: -local}
+debug: ${APP_DEBUG: -false}
+url: ${APP_URL: -http: // 127.0.0.1: 8000}

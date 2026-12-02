@@ -1,0 +1,7 @@
+# config/events.yaml
+# Configure event discovery and its generated manifest path.
+
+discovery_modules: []
+manifest_path: ${EVENTS_MANIFEST_PATH:-bootstrap/cache/events.json}
+deferred_buffer_limit: 10000
+max_dispatch_depth: 32

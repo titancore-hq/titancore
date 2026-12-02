@@ -7,12 +7,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from bootstrap.app import create_application
+from bootstrap.app import app
 
 if TYPE_CHECKING:
     from fastapi import FastAPI
 
-application = create_application()
-app: FastAPI = application.asgi
+asgi: FastAPI = application.asgi
 
-__all__ = ["app", "application"]
+__all__ = ["app", "asgi"]

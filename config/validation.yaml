@@ -1,0 +1,5 @@
+# config/validation.yaml
+# Configure Pydantic-backed application validation.
+
+strict: ${VALIDATION_STRICT:-false}
+from_attributes: ${VALIDATION_FROM_ATTRIBUTES:-false}

@@ -1,0 +1,14 @@
+# config/cache.yaml
+# Configure native memory and optional Redis cache stores.
+
+default: ${CACHE_STORE:-memory}
+prefix: ${CACHE_PREFIX:-titanspan}
+
+stores:
+  memory:
+    driver: memory
+
+  redis:
+    driver: redis
+    options:
+      url: ${CACHE_REDIS_URL:-redis://127.0.0.1:6379/0}

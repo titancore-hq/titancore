@@ -1,0 +1,16 @@
+# config/logging.yaml
+# Configure console and local file logging channels.
+
+default: ${LOG_CHANNEL:-console}
+
+channels:
+  console:
+    driver: console
+    level: ${LOG_LEVEL:-info}
+    formatter: console
+
+  single:
+    driver: single
+    path: storage/logs/titanspan.log
+    level: ${LOG_LEVEL:-info}
+    formatter: text

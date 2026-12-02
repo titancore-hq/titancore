@@ -4,19 +4,18 @@ The same provider classes are declared as ``titanspan.providers`` entry
 points so the framework's native CLI and workers discover the app services.
 """
 
+from titanspan.container import Provider
 from app.providers.application import (
-    AppQueueServiceProvider,
     AppServiceProvider,
 )
-from titanspan.contracts.foundation import ServiceProvider
+from titanspan.contracts.foundation import Provider
 
-PROVIDER_TYPES: tuple[type[ServiceProvider], ...] = (
-    AppServiceProvider,
-    AppQueueServiceProvider,
+PROVIDER_TYPES: tuple[type[Provider], ...] = (
+    AppServiceProvider
 )
 
 
-def application_providers() -> tuple[ServiceProvider, ...]:
+def application_providers() -> tuple[Provider, ...]:
     """Create fresh application providers for one Application instance.
 
     Returns:

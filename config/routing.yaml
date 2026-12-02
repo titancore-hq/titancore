@@ -1,0 +1,5 @@
+# config/routing.yaml
+# Configure route discovery from the conventional routes folder.
+
+discover: ${ROUTES_DISCOVER:-true}
+modules: []
