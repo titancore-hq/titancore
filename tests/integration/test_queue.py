@@ -5,8 +5,8 @@ The fake records application payloads without connecting to a broker.
 
 import pytest
 from app.jobs.greet import GreetRecipient
-from titanspan.facades.queue import Queue
-from titanspan.testing import AsyncApplicationTest
+from titancore.facades.queue import Queue
+from titancore.testing import AsyncApplicationTest
 
 
 @pytest.mark.integration
@@ -44,4 +44,4 @@ async def test_sync_connection_executes_registered_job(
             )
 
     assert receipt.state == "executed"
-    assert receipt.result == "Hello from Titanspan, Ada!"
+    assert receipt.result == "Hello from Titancore, Ada!"

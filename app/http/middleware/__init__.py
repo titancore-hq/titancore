@@ -1,6 +1,6 @@
 """Expose application HTTP middleware classes.
 
-Middleware is registered through Titanspan's native Application builder.
+Middleware is registered through Titancore's native Application builder.
 """
 
 from app.http.middleware.request_id import RequestIdMiddleware

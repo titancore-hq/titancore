@@ -1,21 +1,21 @@
-![Titanspan mark](public/assets/titanspan-mark.png)
+![Titancore mark](public/assets/titancore-mark.png)
 
-# Titanspan
+# Titancore
 
 **Engineer beyond limits.**
 
-[![CI](https://github.com/titanspan/titanspan/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/titanspan/titanspan/actions/workflows/ci.yml)
+[![CI](https://github.com/titancore/titancore/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/titancore/titancore/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-Titanspan is an expressive, async-first Python framework for intelligent
+Titancore is an expressive, async-first Python framework for intelligent
 applications, AI agents, stateful workflows, and high-throughput data
 processing.
 
-This repository is the official application skeleton for Titanspan. It keeps
+This repository is the official application skeleton for Titancore. It keeps
 application code here and relies on the separate framework distribution for
 native infrastructure.
 
-## About Titanspan
+## About Titancore
 
 The framework is pre-alpha and is not published on PyPI. This project pins a
 verified framework commit from `main` in `uv.lock`. The starter demonstrates
@@ -23,11 +23,11 @@ Foundation, configuration, dependency injection, HTTP and native middleware,
 Routing, Console, SQLite Database, Cache, Filesystem, Hashing, Logging, and
 synchronous Queue execution. Other
 capabilities remain under development; see the
-[framework roadmap](https://github.com/titanspan/framework/blob/main/ROADMAP.md)
-and [integration requirements](https://github.com/titanspan/titanspan/issues/1).
+[framework roadmap](https://github.com/titancore/framework/blob/main/ROADMAP.md)
+and [integration requirements](https://github.com/titancore/titancore/issues/1).
 
-- Framework: <https://github.com/titanspan/framework>
-- Documentation: <https://titanspan.github.io/framework/>
+- Framework: <https://github.com/titancore/framework>
+- Documentation: <https://titancore.github.io/framework/>
 
 ## Requirements
 
@@ -38,8 +38,8 @@ and [integration requirements](https://github.com/titanspan/titanspan/issues/1).
 ## Installation
 
 ```sh
-git clone https://github.com/titanspan/titanspan.git
-cd titanspan
+git clone https://github.com/titancore/titancore.git
+cd titancore
 make setup
 ```
 
@@ -49,12 +49,12 @@ already exist. The application uses the pinned framework Git dependency; a
 separate framework checkout is not required.
 
 The same dependency installation is available with `uv sync --locked`.
-`titanspan-app` is the local application project name. It is not the framework
+`titancore-app` is the local application project name. It is not the framework
 distribution and is not published.
 
 ## Environment configuration
 
-`config/` contains the native Titanspan configuration mappings. The defaults
+`config/` contains the native Titancore configuration mappings. The defaults
 run locally without external infrastructure:
 
 - Cache uses process-local memory.
@@ -63,7 +63,7 @@ run locally without external infrastructure:
   from `public/assets/`.
 - Hashing uses Argon2id.
 - Logging writes to the console.
-- Database uses SQLite at `database/titanspan.sqlite`.
+- Database uses SQLite at `database/titancore.sqlite`.
 
 Review `.env.example` for supported environment values. Keep credentials in
 your local environment, do not commit `.env`, and keep debug mode disabled in
@@ -126,17 +126,17 @@ sync connection executes jobs inline and does not need a worker.
 
 GNU Make targets:
 
-| Command | Purpose |
-| --- | --- |
-| `make setup` | Install dependencies and safely initialize local files. |
-| `make install` | Install the locked environment with uv. |
-| `make dev` | Run the local ASGI server with reload enabled. |
-| `make console ARGS="about"` | Run the native Titanspan Console. |
-| `make test` | Run unit and integration tests. |
-| `make lint` | Run Ruff lint checks. |
-| `make format` | Format Python source with Ruff. |
-| `make typecheck` | Run strict Pyright checks. |
-| `make ci` | Run lock, lint, formatting, syntax, type, and test checks. |
+| Command                     | Purpose                                                    |
+| --------------------------- | ---------------------------------------------------------- |
+| `make setup`                | Install dependencies and safely initialize local files.    |
+| `make install`              | Install the locked environment with uv.                    |
+| `make dev`                  | Run the local ASGI server with reload enabled.             |
+| `make console ARGS="about"` | Run the native Titancore Console.                          |
+| `make test`                 | Run unit and integration tests.                            |
+| `make lint`                 | Run Ruff lint checks.                                      |
+| `make format`               | Format Python source with Ruff.                            |
+| `make typecheck`            | Run strict Pyright checks.                                 |
+| `make ci`                   | Run lock, lint, formatting, syntax, type, and test checks. |
 
 ## Application structure
 
@@ -173,7 +173,7 @@ tests/
 ```
 
 The project declares its application providers and commands through native
-`titanspan.providers` and `titanspan.commands` entry points. Foundation
+`titancore.providers` and `titancore.commands` entry points. Foundation
 automatically registers native framework providers. Add app-owned agents,
 tools, workflows, memory, or data-processing code when the framework APIs they
 need are available; this starter does not include substitute engines.
@@ -185,10 +185,10 @@ make test
 make ci
 ```
 
-Integration tests use Titanspan's application testing helpers for HTTP,
+Integration tests use Titancore's application testing helpers for HTTP,
 configuration, Queue, and Database behavior. The SQLite test applies the real
 revision, exercises the native model, factory, and seeder against a temporary
-database, then rolls back through Titanspan's Database testing context. HTTP
+database, then rolls back through Titancore's Database testing context. HTTP
 tests exercise the canonical ASGI bootstrap, native middleware, public
 assets, and shutdown. At the pinned framework revision
 `9d363041c58e85e422600ccff10d5a0b37e8e291`, both native application test
@@ -198,16 +198,16 @@ public asset mount, and shutdown lifecycle.
 
 ## Documentation and contribution
 
-- [Titanspan documentation](https://titanspan.github.io/framework/)
-- [Framework source and contributions](https://github.com/titanspan/framework)
+- [Titancore documentation](https://titancore.github.io/framework/)
+- [Framework source and contributions](https://github.com/titancore/framework)
 - [Skeleton contribution guide](CONTRIBUTING.md)
 - [Security policy](SECURITY.md)
 
 Report starter issues in this repository. Direct framework defects and
 framework feature requests to
-[titanspan/framework](https://github.com/titanspan/framework).
+[titancore/framework](https://github.com/titancore/framework).
 
 ## License
 
 This skeleton is available under the [MIT License](LICENSE), consistent with
-the Titanspan framework.
+the Titancore framework.

@@ -15,7 +15,7 @@ class WelcomeController:
     """
 
     def __init__(self, greeting: GreetingService) -> None:
-        """Retain the service resolved by the Titanspan container.
+        """Retain the service resolved by the Titancore container.
 
         Args:
             greeting: Application-owned greeting service.
@@ -41,14 +41,14 @@ class WelcomeController:
             "</head>\n"
             "<body>\n"
             '  <main class="welcome">\n'
-            '    <img class="mark" src="/assets/titanspan-mark.png" '
-            'alt="Titanspan mark">\n'
+            '    <img class="mark" src="/assets/titancore-mark.png" '
+            'alt="Titancore mark">\n'
             f'    <p class="eyebrow">{application_name}</p>\n'
             "    <h1>Engineer beyond limits.</h1>\n"
             '    <p class="intro">'
             "A clear foundation for ambitious Python applications."
             "</p>\n"
-            '    <a href="https://titanspan.github.io/framework/">'
+            '    <a href="https://titancore.github.io/framework/">'
             "Explore the framework</a>\n"
             "  </main>\n"
             "</body>\n"

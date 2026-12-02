@@ -5,7 +5,7 @@ The service keeps the sample business rule independent of each entrypoint.
 
 from typing import Annotated
 
-from titanspan.container import FromConfig
+from titancore.container import FromConfig
 
 
 class GreetingService:

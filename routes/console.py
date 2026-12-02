@@ -1,10 +1,10 @@
-"""Define application commands for native Titanspan Console discovery."""
+"""Define application commands for native Titancore Console discovery."""
 
-from titanspan.contracts import ConsoleOutput
+from titancore.contracts import ConsoleOutput
 
 
 def inspire(output: ConsoleOutput) -> None:
-    """Display the Titanspan application slogan.
+    """Display the Titancore application slogan.
 
     Args:
         output: Native terminal output resolved by the application Container.

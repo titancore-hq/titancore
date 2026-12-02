@@ -2,7 +2,7 @@
 # Configure native memory and optional Redis cache stores.
 
 default: ${CACHE_STORE:-memory}
-prefix: ${CACHE_PREFIX:-titanspan}
+prefix: ${CACHE_PREFIX:-titancore}
 
 stores:
   memory:

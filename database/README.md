@@ -1,10 +1,10 @@
 # Application Database example
 
-The pinned Titanspan revision includes Database, Alembic, and `aiosqlite` in
+The pinned Titancore revision includes Database, Alembic, and `aiosqlite` in
 the standard framework installation. Foundation registers its Database
 provider, and the native Console includes migration and seeding commands.
 Application-owned configuration is in `config/database.py`; by default it
-uses `database/titanspan.sqlite` beneath the application root. Set
+uses `database/titancore.sqlite` beneath the application root. Set
 `DB_DATABASE` to select a different path.
 
 The example User model and factory defaults are in `app/models/user.py`. The

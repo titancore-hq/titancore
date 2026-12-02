@@ -1,4 +1,4 @@
-"""Expose the canonical Titanspan ASGI application to an ASGI server.
+"""Expose the canonical Titancore ASGI application to an ASGI server.
 
 The module exports the single instance created by the bootstrap factory.
 """

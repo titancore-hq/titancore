@@ -1,13 +1,13 @@
 """Define the small application User model used by the Database example.
 
-Titanspan owns the model API and SQLAlchemy owns declarative mapping.
+Titancore owns the model API and SQLAlchemy owns declarative mapping.
 """
 
 from collections.abc import Mapping
 from typing import ClassVar
 
 from sqlalchemy.orm import Mapped, mapped_column
-from titanspan.database import Model
+from titancore.database import Model
 
 
 class User(Model):

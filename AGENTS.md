@@ -1,20 +1,20 @@
 # Application guidance
 
-This repository is the official application skeleton for Titanspan. Keep it
+This repository is the official application skeleton for Titancore. Keep it
 conventional, runnable, and focused on application-owned code.
 
 ## Repository boundaries
 
-- The framework distribution and import namespace are `titanspan`; its
-  canonical repository is <https://github.com/titanspan/framework>.
-- This project is named `titanspan-app` for local tooling. Do not publish it as
-  the `titanspan` distribution or copy framework internals here.
-- Consult <https://titanspan.github.io/framework/> and the exact framework
+- The framework distribution and import namespace are `titancore`; its
+  canonical repository is <https://github.com/titancore/framework>.
+- This project is named `titancore-app` for local tooling. Do not publish it as
+  the `titancore` distribution or copy framework internals here.
+- Consult <https://titancore.github.io/framework/> and the exact framework
   revision in `uv.lock` before relying on a public API.
 - Report skeleton defects in this repository. Report framework defects and
-  feature requests to <https://github.com/titanspan/framework>.
+  feature requests to <https://github.com/titancore/framework>.
 - The framework is pre-alpha. Read its roadmap and the open
-  [integration requirements](https://github.com/titanspan/titanspan/issues/1)
+  [integration requirements](https://github.com/titancore/titancore/issues/1)
   before adopting unfinished components.
 
 ## Application structure
@@ -25,14 +25,14 @@ conventional, runnable, and focused on application-owned code.
   instances for hosts that explicitly compose them; native tests discover the
   declared provider entry points.
 - `bootstrap/cache/` is reserved for generated framework bootstrap artifacts.
-- `config/` contains trusted Titanspan configuration mappings. Map environment
-  values explicitly through Titanspan's `env` helper and use accepted native
+- `config/` contains trusted Titancore configuration mappings. Map environment
+  values explicitly through Titancore's `env` helper and use accepted native
   keys only.
 - `app/environment.py` converts numeric dotenv values into the integer and
   decimal types expected by strict native configuration contracts.
 - `routes/web.py` and `routes/api.py` expose native
   `register_routes(router)` hooks. `routes/console.py` declares app commands
-  discovered through the `titanspan.commands` entry point.
+  discovered through the `titancore.commands` entry point.
 - `app/http/controllers/` contains HTTP actions; `app/services/` contains
   application business logic; `app/providers/` contains application-specific
   bindings and lifecycle behavior.
@@ -65,12 +65,12 @@ start the application.
 
 `config/database.py` maps `DB_CONNECTION` and `DB_DATABASE` into the native
 Database configuration. The default SQLite file is
-`database/titanspan.sqlite` and remains ignored. Use the native
-`titanspan.database.Model`, `Schema`, `Migration`, `Model.factory()`, and
+`database/titancore.sqlite` and remains ignored. Use the native
+`titancore.database.Model`, `Schema`, `Migration`, `Model.factory()`, and
 `Seeder` APIs; never add an app-owned ORM, engine, migration runner, or seeder
 runtime. The sample User table and DatabaseSeeder are application-owned.
 
-`RequestIdMiddleware` uses Titanspan's native `HttpMiddleware` contract. The
+`RequestIdMiddleware` uses Titancore's native `HttpMiddleware` contract. The
 canonical `configure_application` hook registers it as a middleware alias in
 the native Router and appends it to the isolated `web` and `api` groups.
 `app.console` uses the native `Console` with
@@ -94,7 +94,7 @@ them.
   handlers.
 - Add physically multiline Google-style docstrings for public application
   code and comments only when they explain non-obvious behavior.
-- Use Titanspan's Application, Container, Configuration, Console, HTTP,
+- Use Titancore's Application, Container, Configuration, Console, HTTP,
   Routing, and component APIs. Do not introduce competing infrastructure.
 - Use uv exclusively for project dependency management. Update `uv.lock` when
   project dependencies or the framework revision changes.
@@ -105,7 +105,7 @@ them.
   `.env` from `.env.example` only when no `.env` exists.
 - `make install` installs the locked project and development dependencies.
 - `make dev` starts the local ASGI application.
-- `make console ARGS="about"` runs the native Titanspan command catalog.
+- `make console ARGS="about"` runs the native Titancore command catalog.
 - `make console ARGS="migrate"` applies native SQLite migrations.
 - `make console ARGS="db:seed --force"` runs the application seeder.
 - `make test` runs unit and integration tests.

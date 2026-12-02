@@ -3,7 +3,7 @@
 import pytest
 from bootstrap.app import create_application
 from fastapi.testclient import TestClient
-from titanspan.testing import ApplicationTest, AsyncApplicationTest
+from titancore.testing import ApplicationTest, AsyncApplicationTest
 
 
 @pytest.mark.integration
@@ -23,7 +23,7 @@ def test_http_routes_use_native_test_context(
     assert welcome.headers["content-type"].startswith("text/html")
     assert "Engineer beyond limits." in welcome.text
 
-    asset = client.get("/assets/titanspan-mark.png")
+    asset = client.get("/assets/titancore-mark.png")
     assert asset.status_code == 200
     assert asset.headers["content-type"] == "image/png"
 
@@ -35,8 +35,8 @@ def test_http_routes_use_native_test_context(
     greeting = client.get("/api/v1/greetings/Ada")
     assert greeting.status_code == 200
     assert greeting.json() == {
-        "application": "Titanspan",
-        "message": "Hello from Titanspan, Ada!",
+        "application": "Titancore",
+        "message": "Hello from Titancore, Ada!",
     }
     assert greeting.headers["x-request-id"]
 
@@ -57,7 +57,7 @@ async def test_async_test_helper_uses_canonical_application_factory(
     async with async_application_test:
         response = await async_application_test.client.get("/health")
         asset = await async_application_test.client.get(
-            "/assets/titanspan-mark.png",
+            "/assets/titancore-mark.png",
         )
 
         assert response.status_code == 200
@@ -79,7 +79,7 @@ def test_production_bootstrap_serves_only_public_assets() -> None:
         assert health.status_code == 200
         assert health.headers["x-request-id"]
 
-        asset = client.get("/assets/titanspan-mark.png")
+        asset = client.get("/assets/titancore-mark.png")
         assert asset.status_code == 200
         assert asset.headers["content-type"] == "image/png"
         assert b"<svg" not in asset.content

@@ -1,6 +1,6 @@
 """Expose application-owned native models.
 
-Models use Titanspan's SQLAlchemy-backed active record interface.
+Models use Titancore's SQLAlchemy-backed active record interface.
 """
 
 from app.models.user import User

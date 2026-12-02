@@ -1,10 +1,10 @@
-"""Start Titanspan's command catalog with the canonical app factory.
+"""Start Titancore's command catalog with the canonical app factory.
 
 The native Console retains framework commands and discovers app entry points.
 """
 
 from bootstrap.app import create_application
-from titanspan.console import Console
+from titancore.console import Console
 
 
 def main() -> None:

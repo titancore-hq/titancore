@@ -1624,9 +1624,9 @@ wheels = [
 ]
 
 [[package]]
-name = "titanspan"
+name = "titancore"
 version = "0.1.0.dev0"
-source = { git = "https://github.com/titanspan/framework.git?rev=9d363041c58e85e422600ccff10d5a0b37e8e291#9d363041c58e85e422600ccff10d5a0b37e8e291" }
+source = { git = "https://github.com/titancore/framework.git?rev=9d363041c58e85e422600ccff10d5a0b37e8e291#9d363041c58e85e422600ccff10d5a0b37e8e291" }
 dependencies = [
     { name = "aiosqlite" },
     { name = "alembic" },
@@ -1657,12 +1657,12 @@ dependencies = [
 ]
 
 [[package]]
-name = "titanspan-app"
+name = "titancore-app"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
     { name = "fastapi" },
-    { name = "titanspan" },
+    { name = "titancore" },
     { name = "uvicorn" },
 ]
 
@@ -1676,7 +1676,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "fastapi", specifier = ">=0.115,<1" },
-    { name = "titanspan", git = "https://github.com/titanspan/framework.git?rev=9d363041c58e85e422600ccff10d5a0b37e8e291" },
+    { name = "titancore", git = "https://github.com/titancore/framework.git?rev=9d363041c58e85e422600ccff10d5a0b37e8e291" },
     { name = "uvicorn", specifier = ">=0.34,<1" },
 ]
 

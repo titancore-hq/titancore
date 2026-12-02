@@ -1,14 +1,14 @@
 """List application providers shared by bootstrap and native test helpers.
 
-The same provider classes are declared as ``titanspan.providers`` entry
+The same provider classes are declared as ``titancore.providers`` entry
 points so the framework's native CLI and workers discover the app services.
 """
 
-from titanspan.container import Provider
+from titancore.container import Provider
 from app.providers.application import (
     AppServiceProvider,
 )
-from titanspan.contracts.foundation import Provider
+from titancore.contracts.foundation import Provider
 
 PROVIDER_TYPES: tuple[type[Provider], ...] = (
     AppServiceProvider

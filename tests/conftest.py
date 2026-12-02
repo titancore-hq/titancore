@@ -1,11 +1,11 @@
-"""Share real Titanspan application test contexts across the suite."""
+"""Share real Titancore application test contexts across the suite."""
 
 from collections.abc import Iterator
 from pathlib import Path
 
 import pytest
 from bootstrap.app import configure_application
-from titanspan.testing import ApplicationTest, AsyncApplicationTest
+from titancore.testing import ApplicationTest, AsyncApplicationTest
 
 _APPLICATION_ROOT = Path(__file__).resolve().parents[1]
 

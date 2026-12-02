@@ -4,11 +4,11 @@ Foundation continues to register all other native framework providers.
 """
 
 from app.services.greeting import GreetingService
-from titanspan.container import Provider
+from titancore.container import Provider
 
 
 class AppServiceProvider(Provider):
-    """Bind services owned by the application to Titanspan's Container."""
+    """Bind services owned by the application to Titancore's Container."""
 
     def register(self) -> None:
         """Register the greeting service used by the API example.

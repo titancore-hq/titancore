@@ -4,7 +4,7 @@ The native Database Console resolves this seeder by its conventional name.
 """
 
 from app.models.user import User
-from titanspan.database import Seeder
+from titancore.database import Seeder
 
 
 class DatabaseSeeder(Seeder):

@@ -1,6 +1,6 @@
 # Code of Conduct
 
-Titanspan is committed to a welcoming, respectful, and constructive
+Titancore is committed to a welcoming, respectful, and constructive
 community for everyone, regardless of background or identity.
 
 ## Expected behavior
@@ -25,4 +25,4 @@ links and enough context to investigate; do not post private information
 publicly.
 
 This policy applies to organization repositories and project spaces maintained
-by Titanspan.
+by Titancore.

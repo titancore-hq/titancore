@@ -7,4 +7,4 @@ default: ${DB_CONNECTION:-sqlite}
 connections:
   sqlite:
     driver: sqlite
-    database: ${DB_DATABASE:-database/titanspan.sqlite}
+    database: ${DB_DATABASE:-database/titancore.sqlite}

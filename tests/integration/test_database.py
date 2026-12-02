@@ -6,16 +6,16 @@ from shutil import copy2
 import pytest
 from app.models.user import User
 from bootstrap.app import configure_application, create_application
-from titanspan.console import Console
-from titanspan.console.testing import ConsoleTester
-from titanspan.database import (
+from titancore.console import Console
+from titancore.console.testing import ConsoleTester
+from titancore.database import (
     MigrationManager,
     assert_database_count,
     assert_database_empty,
     assert_database_has,
     database_test_transaction,
 )
-from titanspan.testing import ApplicationTest
+from titancore.testing import ApplicationTest
 
 _APPLICATION_ROOT = Path(__file__).resolve().parents[2]
 

@@ -4,7 +4,7 @@
 
 default_connection: ${QUEUE_CONNECTION:-sync}
 default_queue: ${QUEUE_DEFAULT_QUEUE:-default}
-namespace: ${QUEUE_NAMESPACE:-titanspan}
+namespace: ${QUEUE_NAMESPACE:-titancore}
 
 connections:
   sync:

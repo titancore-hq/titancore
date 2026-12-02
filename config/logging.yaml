@@ -11,6 +11,6 @@ channels:
 
   single:
     driver: single
-    path: storage/logs/titanspan.log
+    path: storage/logs/titancore.log
     level: ${LOG_LEVEL:-info}
     formatter: text

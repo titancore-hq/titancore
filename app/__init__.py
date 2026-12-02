@@ -1,1 +1,1 @@
-"""Application-owned Titanspan services, providers, jobs, and HTTP code."""
+"""Application-owned Titancore services, providers, jobs, and HTTP code."""

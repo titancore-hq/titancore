@@ -1,6 +1,6 @@
 # Contributing
 
-This repository contains the official Titanspan application skeleton. Keep
+This repository contains the official Titancore application skeleton. Keep
 changes focused on the starter's application structure, examples, and
 developer experience.
 
@@ -14,6 +14,6 @@ Before proposing a change:
 
 Use this repository's Issues for skeleton-specific defects or requests. Send
 framework defects and framework API proposals to
-[titanspan/framework](https://github.com/titanspan/framework). Follow the
+[titancore/framework](https://github.com/titancore/framework). Follow the
 organization's [Code of Conduct](CODE_OF_CONDUCT.md) and the repository's
 review guidance when opening a pull request.

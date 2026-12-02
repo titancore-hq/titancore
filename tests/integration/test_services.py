@@ -1,11 +1,11 @@
 """Exercise native Cache, Filesystem, Hashing, and Logging services."""
 
 import pytest
-from titanspan.facades.cache import Cache
-from titanspan.facades.hash import Hash
-from titanspan.facades.log import Log
-from titanspan.facades.storage import Storage
-from titanspan.testing import ApplicationTest
+from titancore.facades.cache import Cache
+from titancore.facades.hash import Hash
+from titancore.facades.log import Log
+from titancore.facades.storage import Storage
+from titancore.testing import ApplicationTest
 
 
 @pytest.mark.integration
@@ -25,4 +25,4 @@ def test_native_services_use_application_defaults(
         assert Hash.check("local-test-password", password_hash)
         assert not Hash.check("incorrect-password", password_hash)
 
-        Log.info("Titanspan application services are ready")
+        Log.info("Titancore application services are ready")

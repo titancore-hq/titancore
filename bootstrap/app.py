@@ -1,14 +1,14 @@
-"""Compose the canonical Titanspan application for ASGI hosts.
+"""Compose the canonical Titancore application for ASGI hosts.
 
 Native framework providers are automatic. Trusted application providers are
-discovered from this project's declared ``titanspan.providers`` entry points.
+discovered from this project's declared ``titancore.providers`` entry points.
 """
 
 from pathlib import Path
 
 from app.http.middleware.request_id import RequestIdMiddleware
 
-from titanspan.foundation.application import Application
+from titancore.foundation.application import Application
 
 BASE_PATH = Path(__file__).resolve().parent.parent
 

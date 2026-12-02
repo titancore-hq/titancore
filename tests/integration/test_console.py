@@ -2,9 +2,9 @@
 
 import pytest
 from bootstrap.app import create_application
-from titanspan.console import Console
-from titanspan.console.cli import console as framework_console
-from titanspan.console.testing import ConsoleTester
+from titancore.console import Console
+from titancore.console.cli import console as framework_console
+from titancore.console.testing import ConsoleTester
 
 
 @pytest.mark.integration

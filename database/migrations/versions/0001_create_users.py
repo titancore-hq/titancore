@@ -1,11 +1,11 @@
 """Create the initial application users table.
 
-The Alembic revision metadata is consumed by Titanspan's MigrationManager.
+The Alembic revision metadata is consumed by Titancore's MigrationManager.
 """
 
 from collections.abc import Sequence
 
-from titanspan.database import Migration, Schema, run_migration
+from titancore.database import Migration, Schema, run_migration
 
 revision: str = "0001_create_users"
 down_revision: str | Sequence[str] | None = None

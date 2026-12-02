@@ -1,12 +1,12 @@
 """Add the native request identifier to every application response.
 
-The middleware runs inside Titanspan's application and request contexts.
+The middleware runs inside Titancore's application and request contexts.
 """
 
 from typing import cast
 
 from starlette.responses import Response as StarletteResponse
-from titanspan.contracts.http import (
+from titancore.contracts.http import (
     HttpRequest,
     HttpResponse,
     RequestHandler,
@@ -27,7 +27,7 @@ class RequestIdMiddleware:
         """Continue the request and attach its identifier to the response.
 
         Args:
-            request: Active Titanspan HTTP request.
+            request: Active Titancore HTTP request.
             next_handler: Remaining middleware and endpoint handler.
 
         Returns:

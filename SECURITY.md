@@ -9,4 +9,4 @@ any safe mitigation you have identified. Maintainers will use the private
 advisory to coordinate investigation and disclosure.
 
 Report framework vulnerabilities against
-[titanspan/framework](https://github.com/titanspan/framework).
+[titancore/framework](https://github.com/titancore/framework).
