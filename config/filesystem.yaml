@@ -1,16 +1,8 @@
-# config/filesystem.yaml
-# Configure private, public, and memory filesystem disks.
-
-default: ${FILESYSTEM_DISK:-local}
-
+default: local
 disks:
   local:
     driver: local
     root: storage/app/private
-
   public:
     driver: local
     root: storage/app/public
-
-  memory:
-    driver: memory

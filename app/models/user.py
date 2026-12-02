@@ -1,27 +1,23 @@
-"""Define the small application User model used by the Database example.
+"""Define an application-owned PostgreSQL user mapping.
 
-Titancore owns the model API and SQLAlchemy owns declarative mapping.
+SQLAlchemy owns model mapping; the framework supplies the declarative base.
 """
-
-from collections.abc import Mapping
-from typing import ClassVar
 
 from sqlalchemy.orm import Mapped, mapped_column
 from titancore.database import Model
 
 
 class User(Model):
-    """Represent one application user with a name and unique email address.
+    """Represent an application user.
 
-    The factory defaults are deterministic and safe for local development.
+    Authentication policy and account retrieval remain application concerns.
     """
 
-    table: ClassVar[str | None] = "users"
-    fillable: ClassVar[tuple[str, ...]] = ("name", "email")
-    factory_attributes: ClassVar[Mapping[str, object]] = {
-        "name": "Ada Lovelace",
-        "email": "ada@example.test",
-    }
+    __tablename__ = "users"
 
+    id: Mapped[int] = mapped_column(primary_key=True)
     name: Mapped[str] = mapped_column(nullable=False)
     email: Mapped[str] = mapped_column(unique=True, nullable=False)
+
+
+__all__ = ["User"]

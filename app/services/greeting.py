@@ -3,10 +3,6 @@
 The service keeps the sample business rule independent of each entrypoint.
 """
 
-from typing import Annotated
-
-from titancore.container import FromConfig
-
 
 class GreetingService:
     """Create greetings using the application's configured name.
@@ -16,7 +12,7 @@ class GreetingService:
 
     def __init__(
         self,
-        application_name: Annotated[str, FromConfig("app.name")],
+        application_name: str,
     ) -> None:
         """Retain the configured name for each greeting.
 

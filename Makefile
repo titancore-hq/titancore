@@ -1,6 +1,6 @@
 .DEFAULT_GOAL := help
 
-.PHONY: help setup install dev console test test-unit test-integration lint format \
+.PHONY: help setup install dev test test-unit test-integration lint format \
 	format-check syntax typecheck ci
 
 help: ## Show available development commands
@@ -19,32 +19,29 @@ setup: install ## Install dependencies and safely prepare local directories
 	fi
 
 dev: ## Start the local ASGI application with reload enabled
-	uv run uvicorn app.asgi:app --reload
-
-console: ## Run the unified native catalog (pass ARGS="about")
-	uv run python -m app.console $(ARGS)
+	uv run --locked uvicorn app.asgi:app --reload
 
 test: test-unit test-integration ## Run unit and application integration tests
 
 test-unit: ## Run isolated application tests
-	uv run pytest tests/unit
+	uv run --locked pytest tests/unit
 
 test-integration: ## Run real application and framework integration tests
-	uv run pytest tests/integration
+	uv run --locked pytest tests/integration
 
 lint: ## Check Python source with Ruff
-	uv run ruff check app bootstrap config database routes tests
+	uv run --locked ruff check app bootstrap config database routes tests
 
 format: ## Format Python source with Ruff
-	uv run ruff format app bootstrap config database routes tests
+	uv run --locked ruff format app bootstrap config database routes tests
 
 format-check: ## Check Ruff formatting without changing files
-	uv run ruff format --check app bootstrap config database routes tests
+	uv run --locked ruff format --check app bootstrap config database routes tests
 
 syntax: ## Compile application and test Python files
-	uv run python -m compileall -q app bootstrap config database routes tests
+	uv run --locked python -m compileall -q app bootstrap config database routes tests
 
 typecheck: ## Run strict Pyright checks
-	uv run pyright
+	uv run --locked pyright
 
 ci: install lint format-check syntax typecheck test ## Run the local CI checks

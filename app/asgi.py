@@ -1,17 +1,13 @@
-"""Expose the canonical Titancore ASGI application to an ASGI server.
+"""Expose the application through its separate HTTP kernel.
 
-The module exports the single instance created by the bootstrap factory.
+Uvicorn owns the server and invokes the kernel's ASGI lifespan.
 """
 
-from __future__ import annotations
+from bootstrap.app import create_application
+from titancore.foundation.http import Kernel
 
-from typing import TYPE_CHECKING
+application = create_application()
+kernel = Kernel(application)
+app = kernel.asgi
 
-from bootstrap.app import app
-
-if TYPE_CHECKING:
-    from fastapi import FastAPI
-
-asgi: FastAPI = application.asgi
-
-__all__ = ["app", "asgi"]
+__all__ = ["app", "application", "kernel"]

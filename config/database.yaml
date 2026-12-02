@@ -1,10 +1,2 @@
-# config/database.yaml
-# Configure database connections with local SQLite defaults.
-# Relative database paths are resolved beneath the application root.
-
-default: ${DB_CONNECTION:-sqlite}
-
-connections:
-  sqlite:
-    driver: sqlite
-    database: ${DB_DATABASE:-database/titancore.sqlite}
+url: postgresql+psycopg://localhost/titancore
+echo: false

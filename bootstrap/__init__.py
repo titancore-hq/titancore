@@ -1,1 +1,4 @@
-"""Canonical application composition and provider inventory."""
+"""Expose application composition modules.
+
+Hosts construct applications through the canonical factory.
+"""

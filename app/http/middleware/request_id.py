@@ -1,46 +1,36 @@
-"""Add the native request identifier to every application response.
+"""Attach a server-generated identifier to API responses.
 
-The middleware runs inside Titancore's application and request contexts.
+Incoming headers never select the identifier used for diagnostics.
 """
 
-from typing import cast
+from uuid import uuid4
 
-from starlette.responses import Response as StarletteResponse
-from titancore.contracts.http import (
-    HttpRequest,
-    HttpResponse,
-    RequestHandler,
-)
+from starlette.middleware.base import RequestResponseEndpoint
+from starlette.requests import Request
+from starlette.responses import Response
 
 
 class RequestIdMiddleware:
-    """Expose the native request identifier for support diagnostics.
+    """Add a diagnostic header around the route handler.
 
-    The header remains consistent across routes and short responses.
+    Routing owns middleware order and request execution.
     """
 
-    async def handle(
-        self,
-        request: HttpRequest,
-        next_handler: RequestHandler,
-    ) -> HttpResponse:
-        """Continue the request and attach its identifier to the response.
+    async def __call__(
+        self, request: Request, call_next: RequestResponseEndpoint
+    ) -> Response:
+        """Return the response with a fresh request identifier.
 
         Args:
-            request: Active Titancore HTTP request.
-            next_handler: Remaining middleware and endpoint handler.
+            request: Active HTTP request.
+            call_next: Remaining middleware and route handler.
 
         Returns:
-            The downstream response with a request identifier header.
+            The downstream response with its diagnostic header.
         """
-        response = cast("object", await next_handler(request))
-        if isinstance(response, HttpResponse):
-            return response.with_header("X-Request-ID", request.request_id)
+        response = await call_next(request)
+        response.headers["X-Request-ID"] = uuid4().hex
+        return response
 
-        if isinstance(response, StarletteResponse):
-            # FastAPI endpoints may return a Starlette response directly.
-            response.headers["X-Request-ID"] = request.request_id
-            return cast("HttpResponse", response)
 
-        message = "The route returned an unsupported HTTP response type."
-        raise TypeError(message)
+__all__ = ["RequestIdMiddleware"]

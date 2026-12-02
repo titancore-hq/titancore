@@ -1,17 +1,2 @@
-# config/hashing.yaml
-# Configure password hashing algorithms and work factors.
-
-driver: ${HASHING_DRIVER:-argon2id}
-
-argon2id:
-  time_cost: ${ARGON2_TIME_COST:-3}
-  memory_cost: ${ARGON2_MEMORY_COST:-65536}
-  parallelism: ${ARGON2_PARALLELISM:-4}
-  hash_length: ${ARGON2_HASH_LENGTH:-32}
-  salt_length: ${ARGON2_SALT_LENGTH:-16}
-
-bcrypt:
-  rounds: ${BCRYPT_ROUNDS:-12}
-  prefix: ${BCRYPT_PREFIX:-2b}
-
-max_concurrent_operations: ${HASH_MAX_CONCURRENCY:-2}
+driver: argon2id
+rounds: 12

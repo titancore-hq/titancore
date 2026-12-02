@@ -1,38 +1,40 @@
-"""Share real Titancore application test contexts across the suite."""
+"""Share canonical application composition with integration tests.
+
+Tests start the real HTTP kernel and its managed application lifecycle.
+"""
 
 from collections.abc import Iterator
-from pathlib import Path
 
 import pytest
-from bootstrap.app import configure_application
-from titancore.testing import ApplicationTest, AsyncApplicationTest
-
-_APPLICATION_ROOT = Path(__file__).resolve().parents[1]
-
-
-@pytest.fixture
-def application_test() -> Iterator[ApplicationTest]:
-    """Start one synchronous native test application for a test.
-
-    Yields:
-        The real Application and in-process ASGI client.
-    """
-    test_application = ApplicationTest(
-        base_path=_APPLICATION_ROOT,
-        application_factory=configure_application,
-    )
-    with test_application:
-        yield test_application
+from bootstrap.app import create_application
+from fastapi.testclient import TestClient
+from titancore import Application
+from titancore.foundation.http import Kernel
 
 
 @pytest.fixture
-def async_application_test() -> AsyncApplicationTest:
-    """Create one asynchronous native test application for a test.
+def application(monkeypatch: pytest.MonkeyPatch) -> Application:
+    """Create an independent application for each test.
+
+    Args:
+        monkeypatch: Isolates the example from developer identity settings.
 
     Returns:
-        The real Application and asynchronous in-process ASGI client context.
+        The canonical composition before startup.
     """
-    return AsyncApplicationTest(
-        base_path=_APPLICATION_ROOT,
-        application_factory=configure_application,
-    )
+    monkeypatch.setenv("APP_NAME", "Titancore")
+    return create_application()
+
+
+@pytest.fixture
+def client(application: Application) -> Iterator[TestClient]:
+    """Start and stop the real ASGI host.
+
+    Args:
+        application: Application whose lifecycle the kernel owns.
+
+    Yields:
+        An in-process HTTP client.
+    """
+    with TestClient(Kernel(application).asgi) as connection:
+        yield connection

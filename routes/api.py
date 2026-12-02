@@ -1,16 +1,47 @@
-"""Register versioned JSON API routes."""
+"""Declare the application's API routes.
+
+The HTTP kernel discovers this file for each application instance.
+"""
 
 from app.http.controllers.welcome import WelcomeController
+from app.http.middleware.request_id import RequestIdMiddleware
 from titancore.routing import Router
 
 
+def health() -> dict[str, str]:
+    """Report HTTP readiness without contacting optional infrastructure.
+
+    Returns:
+        A small server readiness response.
+    """
+    return {"status": "ok"}
+
+
 def register_routes(router: Router) -> None:
-    """Attach the starter API routes to the native Router.
+    """Register API routes and their shared middleware.
 
     Args:
-        router: Canonical route catalog supplied by Titancore.
+        router: Application-owned route catalog.
     """
-    router.get(
-        "/api/v1/greetings/{name}",
-        (WelcomeController, "greet"),
-    ).name("api.greetings.show")
+
+    def greetings() -> None:
+        """Declare the versioned API routes.
+
+        Controller construction uses the framework request scope.
+        """
+        router.get("/greetings/{name}", (WelcomeController, "greet")).name(
+            "greetings.show"
+        )
+
+    def api() -> None:
+        """Declare routes sharing diagnostic middleware.
+
+        The catalog preserves nested group metadata.
+        """
+        router.get("/up", health).name("health")
+        router.prefix("/api/v1").name("api.").group(greetings)
+
+    router.middleware(RequestIdMiddleware()).group(api)
+
+
+__all__ = ["register_routes"]

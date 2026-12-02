@@ -13,6 +13,22 @@ jobs:
     name: Syntax, lint, types, and tests
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    services:
+      postgres:
+        image: pgvector/pgvector:0.8.7-pg17-trixie
+        env:
+          POSTGRES_USER: titancore
+          POSTGRES_PASSWORD: testing
+          POSTGRES_DB: titancore_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U titancore -d titancore_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      TITANCORE_TEST_DATABASE_URL: postgresql+psycopg://titancore:testing@localhost/titancore_test
     steps:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

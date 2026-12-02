@@ -15,15 +15,8 @@ dependencies = [
     "uvicorn>=0.34,<1",
 ]
 
-[project.entry-points."titancore.providers"]
-application = "bootstrap.providers:AppServiceProvider"
-queue = "bootstrap.providers:AppQueueServiceProvider"
-
-[project.entry-points."titancore.commands"]
-inspire = "routes.console:inspire"
-
 [dependency-groups]
-dev = ["pyright>=1.1.400,<2", "pytest>=8.3,<10", "ruff>=0.14,<0.15"]
+dev = ["pyright>=1.1.400,<2", "pytest>=8.3,<10", "httpx2>=2.16,<3", "ruff>=0.14,<0.15"]
 
 [tool.ruff]
 line-length = 80
@@ -65,4 +58,4 @@ module-name = ["app", "bootstrap", "database", "routes"]
 module-root = ""
 
 [tool.uv.sources]
-titancore = { git = "https://github.com/titancore/framework.git", rev = "9d363041c58e85e422600ccff10d5a0b37e8e291" }
+titancore = { git = "https://github.com/titancore-hq/framework.git", rev = "f2f96e995533d68fcf0120e5cf3d43faee95137b" }

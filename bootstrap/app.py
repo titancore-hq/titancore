@@ -1,33 +1,45 @@
-"""Compose the canonical Titancore application for ASGI hosts.
+"""Compose application-owned providers and settings.
 
-Native framework providers are automatic. Trusted application providers are
-discovered from this project's declared ``titancore.providers`` entry points.
+The separate HTTP kernel owns routing and ASGI lifecycle integration.
 """
 
 from pathlib import Path
+from typing import cast
 
-from app.http.middleware.request_id import RequestIdMiddleware
+from titancore import Application
+from titancore.config import Repository
+from titancore.foundation.bootstrap import default_bootstrappers
+from titancore.support import Env
 
-from titancore.foundation.application import Application
+from bootstrap.providers import application_providers
 
 BASE_PATH = Path(__file__).resolve().parent.parent
 
-app = (
-    Application.configure(base_path=BASE_PATH)
-    .with_routing(
-        api=BASE_PATH / "routes" / "api.py",
-        commands=BASE_PATH / "routes" / "console.py",
-        health="/up",
-    )
-    .with_middleware(lambda middleware: None)
-    .with_exceptions(
-        lambda exceptions: exceptions.should_render_json_when(
-            lambda request: (
-                request.is_("api/*") or request.expects_json()
-            ),
+
+def create_application(base_path: Path = BASE_PATH) -> Application:
+    """Create a fresh application using the framework's public API.
+
+    Args:
+        base_path: Trusted application root for configuration and storage.
+
+    Returns:
+        The composed application, ready for a host to start.
+    """
+    application = Application(base_path)
+    application.bootstrap_with(default_bootstrappers())
+    environment = cast("Env", application.make(Env))
+    configuration = cast("Repository", application.make(Repository))
+    configuration.set("app.name", environment.get("APP_NAME", "Titancore"))
+    configuration.set(
+        "database.url",
+        environment.get(
+            "DATABASE_URL",
+            "postgresql+psycopg://localhost/titancore",
         ),
     )
-    .create()
-)
+    for provider in application_providers(base_path):
+        application.register(provider)
+    return application
 
-__all__ = ["app"]
+
+__all__ = ["BASE_PATH", "create_application"]

@@ -1,50 +1,33 @@
-"""Create the initial application users table.
+"""Create the application users table through Alembic.
 
-The Alembic revision metadata is consumed by Titancore's MigrationManager.
+This revision targets PostgreSQL exclusively.
 """
 
-from collections.abc import Sequence
-
-from titancore.database import Migration, Schema, run_migration
+import sqlalchemy as sa
+from alembic import op
 
 revision: str = "0001_create_users"
-down_revision: str | Sequence[str] | None = None
-branch_labels: str | Sequence[str] | None = None
-depends_on: str | Sequence[str] | None = None
-
-
-class CreateUsersTableMigration(Migration):
-    """Create or remove the application users table.
-
-    The migration keeps the User mapping and SQLite schema aligned.
-    """
-
-    def up(self) -> None:
-        """Create the users table and its unique email constraint."""
-        with Schema.create("users") as table:
-            table.id()
-            table.string("name")
-            table.string("email")
-            table.unique("email")
-            table.timestamps()
-
-    def down(self) -> None:
-        """Remove the users table introduced by this revision."""
-        with Schema.drop_if_exists("users"):
-            pass
+down_revision: str | None = None
+branch_labels: str | None = None
+depends_on: str | None = None
 
 
 def upgrade() -> None:
-    """Apply this revision through Alembic.
+    """Create the users table.
 
-    The framework calls this entry point for forward migration.
+    Alembic owns the migration transaction.
     """
-    run_migration(CreateUsersTableMigration(), "up")
+    op.create_table(
+        "users",
+        sa.Column("id", sa.Integer(), primary_key=True),
+        sa.Column("name", sa.String(), nullable=False),
+        sa.Column("email", sa.String(), nullable=False, unique=True),
+    )
 
 
 def downgrade() -> None:
-    """Reverse this revision through Alembic.
+    """Remove the users table.
 
-    The framework calls this entry point during rollback.
+    This operation removes its stored application data.
     """
-    run_migration(CreateUsersTableMigration(), "down")
+    op.drop_table("users")

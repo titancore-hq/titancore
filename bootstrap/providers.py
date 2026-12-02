@@ -1,24 +1,34 @@
-"""List application providers shared by bootstrap and native test helpers.
+"""Declare explicit application and framework service providers.
 
-The same provider classes are declared as ``titancore.providers`` entry
-points so the framework's native CLI and workers discover the app services.
+Provider instances belong to one application lifecycle.
 """
 
+from pathlib import Path
+
+from app.providers.service_provider import AppServiceProvider
 from titancore.container import Provider
-from app.providers.application import (
-    AppServiceProvider,
-)
-from titancore.contracts.foundation import Provider
-
-PROVIDER_TYPES: tuple[type[Provider], ...] = (
-    AppServiceProvider
-)
+from titancore.database import DatabaseServiceProvider
+from titancore.filesystem import FilesystemServiceProvider
+from titancore.hashing import HashingServiceProvider
+from titancore.validation import ValidationServiceProvider
 
 
-def application_providers() -> tuple[Provider, ...]:
-    """Create fresh application providers for one Application instance.
+def application_providers(base_path: Path) -> tuple[Provider, ...]:
+    """Create providers with application-owned configuration.
+
+    Args:
+        base_path: Root for local filesystem disks.
 
     Returns:
-        Provider instances in the declared application order.
+        Fresh providers for the new application.
     """
-    return tuple(provider_type() for provider_type in PROVIDER_TYPES)
+    return (
+        AppServiceProvider(),
+        DatabaseServiceProvider(),
+        FilesystemServiceProvider(base_path),
+        HashingServiceProvider(),
+        ValidationServiceProvider(),
+    )
+
+
+__all__ = ["application_providers"]

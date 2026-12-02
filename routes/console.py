@@ -1,12 +1,6 @@
-"""Define application commands for native Titancore Console discovery."""
+"""Reserve console declarations for a future framework console kernel.
 
-from titancore.contracts import ConsoleOutput
+The HTTP kernel does not load this file. No console runtime is implemented.
+"""
 
-
-def inspire(output: ConsoleOutput) -> None:
-    """Display the Titancore application slogan.
-
-    Args:
-        output: Native terminal output resolved by the application Container.
-    """
-    output.write("Engineer beyond limits.")
+__all__: list[str] = []

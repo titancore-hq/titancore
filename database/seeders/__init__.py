@@ -1,4 +1,4 @@
-"""Application seeders discovered by Titancore's native Database commands.
+"""Reserve application-owned seed data declarations.
 
-The framework resolves each trusted class through the application container.
+The pinned framework does not supply a seeder runtime.
 """

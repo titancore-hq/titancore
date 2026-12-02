@@ -1,1 +1,4 @@
-"""Application-owned Titancore services, providers, jobs, and HTTP code."""
+"""Application-owned services, providers, models, and HTTP code.
+
+The framework remains an installed library dependency.
+"""
